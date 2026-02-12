@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>The City School Mandra · App‑like modern</title>
+    <!-- Font Awesome 6 (clean icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + SF Pro style -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---------- GLOBAL RESET — APP FRESH ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F5F7FA;
+            /* soft app background */
+            color: #1E293B;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ---------- MODERN COLOR PALETTE — clean, premium, app vibe ---------- 
+       Primary: deep teal slate #0F2C33 (instead of navy)
+       Accent: vibrant coral #FF6B5C (fresh, modern)
+       Secondary: muted mint #E0F2E6, white, light gray
+    */
+        :root {
+            --primary: #0F2C33;
+            --primary-light: #1E4A55;
+            --accent: #FF6B5C;
+            --accent-soft: #FFE1DE;
+            --mint: #E0F2E6;
+            --gray-bg: #F8FAFC;
+            --card-white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-soft: #4A5C6C;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ------ APP‑STYLE HEADER with mobile toggle ------ */
+        header {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 24px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.9rem;
+        }
+
+        /* ----- mobile nav toggle (always visible on small) ----- */
+        .nav-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-toggle:hover {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            font-weight: 550;
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: 0.2s;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* ---------- RESPONSIVE MOBILE MENU (toggle) ---------- */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                backdrop-filter: blur(20px);
+                background: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                border-radius: 0 0 28px 28px;
+                flex-direction: column;
+                align-items: center;
+                display: none;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+                width: 100%;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 10px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ---------- HERO — clean app card, no heavy 3D ---------- */
+        .hero {
+            padding: 48px 0 64px;
+            background: linear-gradient(145deg, #FFFFFF 0%, #F7F9FC 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--primary);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 107, 92, 0.2);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            background: linear-gradient(145deg, #FF6B5C, #FF8A7A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-soft);
+            margin-bottom: 36px;
+            max-width: 90%;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1A414F;
+            transform: scale(0.98);
+            box-shadow: 0 8px 22px rgba(15, 44, 51, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #f0f4f8;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 36px;
+            padding: 30px 28px;
+            box-shadow: 0 25px 35px -10px rgba(15, 44, 51, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-icon-row {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            margin: 25px 0 15px;
+        }
+
+        .hero-icon-row i {
+            font-size: 2.8rem;
+            color: var(--primary);
+            background: #F1F7F9;
+            padding: 16px;
+            border-radius: 24px;
+            transition: 0.2s;
+        }
+
+        /* ---------- cards & sections – fully responsive, no heavy 3D, subtle ---------- */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-soft {
+            background: #F8FAFC;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-desc {
+            color: var(--text-soft);
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* about */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .stat-item h4 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* timetable — clean table cards */
+        .timetable-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(15, 44, 51, 0.04);
+        }
+
+        .class-card i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .class-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        /* why choose — like app features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 34px 24px;
+            border-radius: 32px;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f0f0;
+            transition: all 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px -12px rgba(255, 107, 92, 0.12);
+            border-color: var(--accent-soft);
+        }
+
+        .feature-card i {
+            font-size: 2.7rem;
+            color: var(--accent);
+            margin-bottom: 22px;
+        }
+
+        /* contact area — clean card */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            background: white;
+            border-radius: 48px;
+            padding: 48px 44px;
+            box-shadow: 0 30px 35px -20px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ---------- FOOTER — social, clean ---------- */
+        footer {
+            background: var(--primary);
+            color: #e0ecf0;
+            padding: 64px 0 30px;
+            border-radius: 48px 48px 0 0;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.12);
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            color: white;
+            transition: 0.22s;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-6px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ---------- RESPONSIVE (fine details) ---------- */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-desc {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .contact-grid {
+                padding: 32px 24px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* extra micro */
+        .attribution {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER with mobile toggle ========== -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-building-columns"></i>
+                <span>TCS Mandra</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#timetable">Timetable</a></li>
+                    <li><a href="#why">Why us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== SECTION 1 — HERO (app look) ========== -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fas fa-medal"></i> Top rated in Mandra</span>
+                <h1 class="hero-title">The City School <span>Mandra</span></h1>
+                <p class="hero-desc">A modern Cambridge affiliate. Project‑based learning, digital labs, and character
+                    building — all in a safe, green campus.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Apply 2025</a>
+                    <a href="#timetable" class="btn btn-secondary"><i class="far fa-clock"></i> View schedule</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <i class="fas fa-graduation-cap" style="font-size: 3.8rem; color: #FF6B5C; margin-bottom: 6px;"></i>
+                <h2 style="color: var(--primary); font-weight: 700; font-size: 1.9rem;">Admissions open</h2>
+                <p style="color: var(--text-soft); margin: 16px 0 8px;">Early bird discount until March</p>
+                <div class="hero-icon-row">
+                    <i class="fas fa-flask"></i>
+                    <i class="fas fa-book"></i>
+                    <i class="fas fa-laptop"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2 — ABOUT (clean, stat cards) ========== -->
+    <section id="about" class="section-padding bg-white">
+        <div class="container about-grid">
+            <div>
+                <span
+                    style="background: #E0F2E6; padding: 6px 18px; border-radius: 50px; font-weight: 600; color: var(--primary);">Est.
+                    1998</span>
+                <h2 class="section-title" style="margin-top: 20px;">More than a school — a second home</h2>
+                <p style="font-size: 1.1rem; color: #3a5460; margin: 20px 0 16px;">With small class sizes and dedicated
+                    mentors, we focus on each child’s potential. 80% of our O-Level grades A*–C.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h4>28+</h4>
+                        <p>Teachers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>12:1</h4>
+                        <p>student ratio</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>6 labs</h4>
+                        <p>STEM + AI</p>
+                    </div>
+                </div>
+            </div>
+            <div style="background: #F1F7F9; border-radius: 48px; padding: 36px; text-align: center;">
+                <i class="fas fa-people-arrows" style="font-size: 4rem; color: var(--accent);"></i>
+                <h3 style="font-size: 2.2rem; font-weight: 700; color: var(--primary); margin-top: 16px;">450+</h3>
+                <p style="color: var(--text-soft);">happy learners</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3 — TIME/TABLE (period schedule) ========== -->
+    <section id="timetable" class="section-padding bg-soft">
+        <div class="container">
+            <h2 class="section-title">📋 Weekly timetable</h2>
+            <p class="section-desc">Session 2025 – Middle & high school (sample)</p>
+            <div class="timetable-grid">
+                <div class="class-card"><i class="fas fa-book"></i>
+                    <h4>08:30 – 10:00</h4>
+                    <p>English</p>
+                </div>
+                <div class="class-card"><i class="fas fa-calculator"></i>
+                    <h4>10:15 – 11:45</h4>
+                    <p>Mathematics</p>
+                </div>
+                <div class="class-card"><i class="fas fa-flask"></i>
+                    <h4>12:00 – 13:15</h4>
+                    <p>Science</p>
+                </div>
+                <div class="class-card"><i class="fas fa-globe"></i>
+                    <h4>13:45 – 15:00</h4>
+                    <p>Social studies</p>
+                </div>
+                <div class="class-card"><i class="fas fa-code"></i>
+                    <h4>15:15 – 16:15</h4>
+                    <p>Computer</p>
+                </div>
+                <div class="class-card"><i class="fas fa-paint-brush"></i>
+                    <h4>10:15 (Tue)</h4>
+                    <p>Art</p>
+                </div>
+                <div class="class-card"><i class="fas fa-futbol"></i>
+                    <h4>14:00 – 15:30</h4>
+                    <p>Sports</p>
+                </div>
+                <div class="class-card"><i class="fas fa-mosque"></i>
+                    <h4>08:30 – 09:30</h4>
+                    <p>Islamiat</p>
+                </div>
+            </div>
+            <p style="margin-top: 28px; color: #4F6F7F;"><i class="fas fa-info-circle"></i> Assembly 8:15 sharp | Friday
+                short day</p>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4 — WHY CHOOSE US (feature blocks) ========== -->
+    <section id="why" class="section-padding bg-white">
+        <div class="container">
+            <h2 class="section-title">Why choose us?</h2>
+            <p class="section-desc">Designed for the innovators of tomorrow</p>
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-chalkboard-user"></i>
+                    <h3 style="font-size: 1.7rem; margin-bottom: 10px;">Expert faculty</h3>
+                    <p style="color: #4A5C6C;">Cambridge trained, continuous PD.</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-bus-simple"></i>
+                    <h3 style="font-size: 1.7rem; margin-bottom: 10px;">GPS transport</h3>
+                    <p style="color: #4A5C6C;">Safe fleet with live tracking.</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-microchip"></i>
+                    <h3 style="font-size: 1.7rem; margin-bottom: 10px;">Robotics lab</h3>
+                    <p style="color: #4A5C6C;">Hands-on STEM from grade 4.</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-hand-holding-heart"></i>
+                    <h3 style="font-size: 1.7rem; margin-bottom: 10px;">Mentorship</h3>
+                    <p style="color: #4A5C6C;">Personalized pastoral care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5 — COUNTER/ACHIEVEMENTS ========== -->
+    <section style="background: var(--mint); padding: 60px 0;">
+        <div class="container" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 40px;">
+            <div style="text-align: center;"><span
+                    style="font-size: 3.3rem; font-weight: 800; color: var(--primary);">98%</span>
+                <p style="font-size: 1.2rem;">Parent satisfaction</p>
+            </div>
+            <div style="text-align: center;"><span
+                    style="font-size: 3.3rem; font-weight: 800; color: var(--primary);">32</span>
+                <p style="font-size: 1.2rem;">Years of legacy</p>
+            </div>
+            <div style="text-align: center;"><span
+                    style="font-size: 3.3rem; font-weight: 800; color: var(--primary);">100+</span>
+                <p style="font-size: 1.2rem;">Awards</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6 — QUOTE / TESTIMONIAL ========== -->
+    <section style="padding: 70px 0; background: white;">
+        <div class="container"
+            style="background: var(--primary); border-radius: 48px; padding: 56px 40px; color: white; text-align: center;">
+            <i class="fas fa-quote-right"
+                style="font-size: 3.6rem; color: var(--accent); opacity: 0.8; margin-bottom: 20px;"></i>
+            <h2 style="font-size: 2.3rem; font-weight: 700; margin-bottom: 16px;">“We nurture both intellect and heart.”
+            </h2>
+            <p style="font-size: 1.3rem; color: #d3e2e9;">— Principal, The City School Mandra</p>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7 — CONTACT / ADMISSION (clean) ========== -->
+    <section id="contact" class="section-padding bg-soft">
+        <div class="container contact-grid">
+            <div>
+                <h2 class="section-title" style="margin-top: 0;">Get in touch</h2>
+                <p style="margin: 25px 0 20px; font-size: 1.2rem;"><i class="fas fa-location-dot"
+                        style="color: var(--accent); margin-right: 12px;"></i> Main Murree Road, Mandra</p>
+                <p style="margin-bottom: 20px; font-size: 1.2rem;"><i class="fas fa-phone"
+                        style="color: var(--accent); margin-right: 12px;"></i> 051-2355678, 0300 1234567</p>
+                <p style="margin-bottom: 30px; font-size: 1.2rem;"><i class="fas fa-envelope"
+                        style="color: var(--accent); margin-right: 12px;"></i> admissions@tcsmandra.pk</p>
+                <a href="#" class="btn btn-primary" style="background: var(--accent); color: var(--primary);">Book a
+                    campus visit</a>
+            </div>
+            <div
+                style="background: #F1F7F9; border-radius: 36px; padding: 36px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <i class="fas fa-calendar-check" style="font-size: 4.5rem; color: var(--primary);"></i>
+                <h3 style="font-size: 1.9rem; font-weight: 700; color: var(--primary); margin: 16px 0 6px;">Open house
+                </h3>
+                <p style="font-size: 1.2rem;">Every Saturday, 10am–1pm</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8 — FOOTER (social links, 3D clean) ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><i class="fas fa-building-columns"></i> TCS Mandra</div>
+                    <p style="margin: 20px 0 10px; color: #bcd0d9;">Excellence, faith, leadership — since 1998. Fully
+                        accredited Cambridge school.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 26px;">Explore</h4>
+                    <p><a href="#about" style="color: #bcd0d9; text-decoration: none;">About us</a></p>
+                    <p><a href="#timetable" style="color: #bcd0d9; text-decoration: none;">Schedule</a></p>
+                    <p><a href="#why" style="color: #bcd0d9; text-decoration: none;">Why choose us</a></p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 26px;">Academics</h4>
+                    <p style="color: #bcd0d9;">Cambridge Primary</p>
+                    <p style="color: #bcd0d9;">Lower Secondary</p>
+                    <p style="color: #bcd0d9;">O-Level / IGCSE</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 26px;">Reach us</h4>
+                    <p style="color: #bcd0d9;"><i class="fas fa-phone"></i> 051-2355678</p>
+                    <p style="color: #bcd0d9; margin-top: 12px;"><i class="fas fa-envelope"></i> info@tcsmandra.pk</p>
+                    <p style="color: #bcd0d9; margin-top: 16px;">Mon–Fri: 8am – 3pm</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 The City School Mandra. All rights reserved. Designed with ♥️ for Mandra.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== TOGGLE SCRIPT (mobile menu) ========== -->
+    <script>
+        const toggleBtn = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        toggleBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // change icon (optional)
+            const icon = toggleBtn.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // close menu when link clicked (for smooth UX)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = toggleBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // optional: close on outside click (simple)
+        window.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target) && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                const icon = toggleBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    </script>
+
+    <!-- 
+  8 distinct sections: 
+  1. Hero, 2. About, 3. Timetable, 4. Why choose, 
+  5. Stats, 6. Quote, 7. Contact, 8. Footer 
+  Fully responsive, app-like fresh UI, mobile toggle 
+-->
+</body>
+
+</html>
